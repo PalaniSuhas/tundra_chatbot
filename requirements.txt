@@ -1,0 +1,104 @@
+# Website AI Chatbot - Dependencies
+
+# ============================================================
+# CORE DEPENDENCIES (Required for all configurations)
+# ============================================================
+
+# Environment management
+python-dotenv==1.0.0
+
+# Web scraping
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==4.9.3
+
+# Embeddings
+sentence-transformers==2.2.2
+torch>=2.0.0  # Will be overridden if using Unsloth with specific CUDA version
+
+# Vector database
+chromadb==0.4.18
+
+# Utilities
+numpy==1.26.4
+tqdm==4.66.1
+
+# ============================================================
+# LLM DEPENDENCIES (Choose based on your configuration)
+# ============================================================
+
+# --- Option A: Gemini (Recommended for most users) ---
+# Uncomment if using Gemini:
+google-generativeai==0.3.1
+
+# --- Option B: Unsloth (For local inference with GPU) ---
+# Install separately based on your CUDA version:
+# 
+# For CUDA 11.8:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# pip install "unsloth[cu118] @ git+https://github.com/unslothai/unsloth.git"
+#
+# For CUDA 12.1:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# pip install "unsloth[cu121] @ git+https://github.com/unslothai/unsloth.git"
+#
+# For CPU only (slow, not recommended):
+# pip install torch torchvision torchaudio
+# pip install "unsloth[cpu] @ git+https://github.com/unslothai/unsloth.git"
+
+# ============================================================
+# DEVELOPMENT DEPENDENCIES (Optional)
+# ============================================================
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Code quality
+black==23.11.0
+flake8==6.1.0
+isort==5.12.0
+
+# Jupyter notebooks (for experimentation)
+jupyter==1.0.0
+ipykernel==6.26.0
+
+# ============================================================
+# ADDITIONAL UTILITIES (Optional)
+# ============================================================
+
+# Progress bars and logging
+colorama==0.4.6  # For colored terminal output
+
+# JSON handling
+ujson==5.8.0  # Faster JSON parsing
+
+# Date/time utilities
+python-dateutil==2.8.2
+
+# ============================================================
+# NOTES
+# ============================================================
+#
+# INSTALLATION ORDER:
+# 1. Install base dependencies:
+#    pip install -r requirements.txt
+#
+# 2. Choose your LLM backend:
+#    a) For Gemini (easiest):
+#       - Already included above
+#       - Just need API key
+#
+#    b) For Unsloth (GPU required):
+#       - Install PyTorch with CUDA first
+#       - Then install Unsloth
+#       - See commands above
+#
+# VERSION COMPATIBILITY:
+# - Python 3.8 - 3.11 (tested)
+# - CUDA 11.8 or 12.1 (for Unsloth)
+# - GPU with 6GB+ VRAM (for Unsloth)
+#
+# MINIMAL INSTALLATION (Gemini only):
+# python-dotenv requests beautifulsoup4 sentence-transformers chromadb google-generativeai
+#
